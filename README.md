@@ -8,6 +8,8 @@ A payer-operated, event-driven platform that detects hospital discharges of high
 
 ## Architecture Overview
 
+<img width="1344" height="756" alt="fa3e761c-a9d2-448c-9c95-7670bee37c3c" src="https://github.com/user-attachments/assets/1470c667-d35e-4a52-898e-bbdbd2ccb981" />
+
 The platform separates **real-time operational outreach** from **retrospective analytical measurement** so lakehouse failures never delay an outreach task [5, 6]:
 
 - **Ingest & Broker:** Synthetic HIE ADT (HL7 v2), claims, enrollment, outreach, and optional provider feeds are published to Redpanda (Kafka API), keyed by `(source_system, source_patient_id)` [5, 7, 8]. Invalid payloads route to `dlq.v1` [4, 9].
