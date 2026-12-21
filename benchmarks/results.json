@@ -1,0 +1,79 @@
+{
+  "generated_at_utc": "2026-12-21T05:21:35.379893+00:00",
+  "test_conditions": {
+    "data_source": "synthetic",
+    "environment": "local_docker_postgres_plus_python",
+    "claims_lag_assumption_days": 30
+  },
+  "latency_benchmark": {
+    "discharges_measured": 100,
+    "p50_ms": 2.25,
+    "p95_ms": 4.45,
+    "p99_ms": 8.25,
+    "target_p95_ms": 5000.0
+  },
+  "throughput_scaling": [
+    {
+      "scale": "1x",
+      "events": 100,
+      "elapsed_sec": 0.0002,
+      "events_per_sec": 464576.1
+    },
+    {
+      "scale": "10x",
+      "events": 1000,
+      "elapsed_sec": 0.002,
+      "events_per_sec": 490918.0
+    },
+    {
+      "scale": "100x",
+      "events": 10000,
+      "elapsed_sec": 0.0205,
+      "events_per_sec": 487125.7
+    }
+  ],
+  "episode_rebuild_cost": [
+    {
+      "events_per_member": 100,
+      "rebuild_ms": 0.13,
+      "needs_checkpointing": false
+    },
+    {
+      "events_per_member": 1000,
+      "rebuild_ms": 1.02,
+      "needs_checkpointing": false
+    },
+    {
+      "events_per_member": 20000,
+      "rebuild_ms": 23.16,
+      "needs_checkpointing": false
+    }
+  ],
+  "peak_memory_kb": 101924864,
+  "conditional_impact_estimate": {
+    "low": {
+      "outreach_reached_members": 1000,
+      "assumed_visit_completion_uplift": 0.05,
+      "assumed_readmission_reduction": 0.1,
+      "avg_readmission_cost_usd": 15000,
+      "estimated_avoided_readmissions": 5.0,
+      "estimated_gross_savings_usd": 75000.0
+    },
+    "base": {
+      "outreach_reached_members": 1000,
+      "assumed_visit_completion_uplift": 0.12,
+      "assumed_readmission_reduction": 0.18,
+      "avg_readmission_cost_usd": 15000,
+      "estimated_avoided_readmissions": 21.6,
+      "estimated_gross_savings_usd": 324000.0
+    },
+    "high": {
+      "outreach_reached_members": 1000,
+      "assumed_visit_completion_uplift": 0.2,
+      "assumed_readmission_reduction": 0.25,
+      "avg_readmission_cost_usd": 15000,
+      "estimated_avoided_readmissions": 50.0,
+      "estimated_gross_savings_usd": 750000.0
+    }
+  }
+}

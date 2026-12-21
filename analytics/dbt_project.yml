@@ -1,0 +1,15 @@
+name: 'care_transition_analytics'
+version: '1.0.0'
+config-version: 2
+
+profile: 'care_transition'
+
+model-paths: ["models"]
+test-paths: ["tests"]
+
+models:
+  care_transition_analytics:
+    silver:
+      +materialized: table
+    gold:
+      +materialized: table
